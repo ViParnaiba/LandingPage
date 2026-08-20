@@ -1,0 +1,171 @@
+/* ========================================
+   NOVA LUMIOSE
+======================================== */
+
+.new-city-section {
+  position: relative;
+
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  display: flex;
+
+  align-items: center;
+
+  background: #05070a;
+}
+
+
+/* imagem */
+
+.new-city-image {
+  position: absolute;
+
+  inset: 0;
+
+  background-size: cover;
+
+  background-position: center;
+
+  transform: scale(1.05);
+
+  transition: transform 1.5s ease;
+}
+
+
+/* overlay */
+
+.new-city-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 5, 8, 0.95) 0%,
+      rgba(3, 5, 8, 0.75) 35%,
+      rgba(3, 5, 8, 0.25) 70%,
+      rgba(3, 5, 8, 0.5) 100%
+    );
+}
+
+
+/* conteúdo */
+
+.new-city-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(600px, 90%);
+
+  margin-left: 8vw;
+}
+
+
+/* título */
+
+.new-city-content h2 {
+  margin: 25px 0;
+
+  font-size: clamp(60px, 8vw, 120px);
+
+  line-height: 0.82;
+
+  letter-spacing: -5px;
+
+  color: white;
+}
+
+
+.new-city-content h2 span {
+  display: block;
+
+  color: transparent;
+
+  -webkit-text-stroke: 1px white;
+}
+
+
+/* descrição */
+
+.new-city-description {
+  max-width: 470px;
+
+  font-size: 15px;
+
+  line-height: 1.9;
+
+  color: rgba(255,255,255,0.6);
+}
+
+
+/* linha */
+
+.new-city-line {
+  width: 100px;
+
+  height: 1px;
+
+  margin: 35px 0 20px;
+
+  background: #65d9ff;
+}
+
+
+/* número */
+
+.new-city-number {
+  font-size: 10px;
+
+  letter-spacing: 4px;
+
+  color: rgba(255,255,255,0.35);
+}
+
+
+/* ========================================
+   HOVER / MOVIMENTO
+======================================== */
+
+.new-city-section:hover .new-city-image {
+  transform: scale(1.1);
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  .new-city-section {
+    min-height: 90vh;
+  }
+
+  .new-city-image {
+    background-position: center;
+  }
+
+  .new-city-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(3,5,8,0.55),
+        rgba(3,5,8,0.95)
+      );
+  }
+
+  .new-city-content {
+    margin-left: 7vw;
+    margin-right: 7vw;
+  }
+
+  .new-city-content h2 {
+    font-size: 65px;
+    letter-spacing: -3px;
+  }
+
+}

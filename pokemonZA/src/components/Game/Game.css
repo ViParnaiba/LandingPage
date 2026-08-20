@@ -1,0 +1,213 @@
+/* ========================================
+   GAME SECTION
+======================================== */
+
+.game-section {
+  position: relative;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: #030405;
+}
+
+
+/* fundo */
+
+.game-background {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(40, 150, 190, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      #05070a 0%,
+      #020304 100%
+    );
+}
+
+
+/* linhas decorativas */
+
+.game-background::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 80px 80px;
+
+  mask-image:
+    radial-gradient(
+      circle,
+      black 0%,
+      transparent 70%
+    );
+}
+
+
+/* conteúdo */
+
+.game-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(900px, 90%);
+
+  text-align: center;
+}
+
+
+/* tag */
+
+.game-section .section-tag {
+  margin-bottom: 30px;
+
+  color: #65d9ff;
+
+  letter-spacing: 6px;
+}
+
+
+/* título */
+
+.game-content h2 {
+  margin: 0;
+
+  font-size: clamp(55px, 8vw, 120px);
+
+  line-height: 0.9;
+
+  font-weight: 800;
+
+  letter-spacing: -4px;
+
+  color: white;
+}
+
+
+.game-content h2 span {
+  display: block;
+
+  color: transparent;
+
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.75);
+}
+
+
+/* descrição */
+
+.game-description {
+  width: min(600px, 100%);
+
+  margin: 40px auto 0;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* linha */
+
+.game-line {
+  width: 100px;
+
+  height: 1px;
+
+  margin: 45px auto;
+
+  background: rgba(101, 217, 255, 0.5);
+
+  box-shadow:
+    0 0 15px rgba(101, 217, 255, 0.4);
+}
+
+
+/* informações */
+
+.game-info {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 100px;
+}
+
+
+.game-info > div {
+  min-width: 140px;
+}
+
+
+.info-number {
+  display: block;
+
+  font-size: 34px;
+
+  font-weight: 700;
+
+  color: white;
+}
+
+
+.game-info p {
+  margin-top: 8px;
+
+  font-size: 10px;
+
+  letter-spacing: 3px;
+
+  color: rgba(255, 255, 255, 0.4);
+}
+
+
+/* mobile */
+
+@media (max-width: 700px) {
+
+  .game-section {
+    min-height: 90vh;
+  }
+
+  .game-content h2 {
+    letter-spacing: -2px;
+  }
+
+  .game-description {
+    font-size: 15px;
+  }
+
+  .game-info {
+    gap: 50px;
+  }
+
+}

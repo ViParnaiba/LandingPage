@@ -1,0 +1,787 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #05070d;
+  color: white;
+}
+
+.hero {
+  height: 100vh;
+  min-height: 700px;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FUNDO DA CIDADE */
+
+.hero-background {
+  position: absolute;
+  inset: -5%;
+
+  background-size: cover;
+  background-position: center;
+
+  animation: cityZoom 15s ease-in-out infinite alternate;
+
+  transform: scale(1.05);
+}
+
+/* ESCURECE A IMAGEM */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(3, 7, 15, 0.35),
+      rgba(3, 5, 10, 0.8)
+    ),
+    radial-gradient(
+      circle at center,
+      transparent 20%,
+      rgba(2, 5, 12, 0.7) 90%
+    );
+}
+
+/* CONTEÚDO */
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+
+  text-align: center;
+
+  animation: entrance 1.5s ease-out forwards;
+}
+
+.hero-subtitle {
+  font-size: 15px;
+  letter-spacing: 10px;
+  margin-bottom: 15px;
+
+  color: #d8efff;
+
+  text-shadow: 0 0 15px rgba(77, 200, 255, 0.7);
+}
+
+.hero h1 {
+  font-size: clamp(130px, 22vw, 300px);
+  line-height: 0.8;
+
+  font-weight: 900;
+  letter-spacing: -15px;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff 10%,
+    #9be5ff 50%,
+    #238bc2 100%
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter:
+    drop-shadow(0 0 20px rgba(0, 174, 255, 0.8))
+    drop-shadow(0 0 60px rgba(0, 80, 255, 0.4));
+}
+
+.hero-description {
+  margin-top: 40px;
+
+  font-size: 16px;
+  letter-spacing: 3px;
+
+  color: #e4f4ff;
+}
+
+.hero button {
+  margin-top: 35px;
+
+  padding: 16px 45px;
+
+  border: 1px solid #70dfff;
+  border-radius: 3px;
+
+  background: rgba(0, 90, 160, 0.25);
+
+  backdrop-filter: blur(8px);
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+
+  cursor: pointer;
+
+  transition: 0.4s ease;
+}
+
+.hero button:hover {
+  background: #159cd6;
+
+  box-shadow:
+    0 0 25px rgba(21, 156, 214, 0.9),
+    0 0 70px rgba(21, 156, 214, 0.5);
+
+  transform: translateY(-5px);
+}
+
+/* PARTÍCULAS */
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.particles span {
+  position: absolute;
+
+  width: 4px;
+  height: 4px;
+
+  background: #a5eaff;
+  border-radius: 50%;
+
+  box-shadow: 0 0 10px #a5eaff;
+
+  animation: float 8s linear infinite;
+}
+
+.particles span:nth-child(1) {
+  left: 10%;
+  top: 80%;
+  animation-delay: 0s;
+}
+
+.particles span:nth-child(2) {
+  left: 25%;
+  top: 90%;
+  animation-delay: 2s;
+}
+
+.particles span:nth-child(3) {
+  left: 40%;
+  top: 85%;
+  animation-delay: 4s;
+}
+
+.particles span:nth-child(4) {
+  left: 55%;
+  top: 95%;
+  animation-delay: 1s;
+}
+
+.particles span:nth-child(5) {
+  left: 70%;
+  top: 85%;
+  animation-delay: 3s;
+}
+
+.particles span:nth-child(6) {
+  left: 85%;
+  top: 90%;
+  animation-delay: 5s;
+}
+
+.particles span:nth-child(7) {
+  left: 15%;
+  top: 60%;
+  animation-delay: 2.5s;
+}
+
+.particles span:nth-child(8) {
+  left: 90%;
+  top: 70%;
+  animation-delay: 4.5s;
+}
+
+/* INDICADOR DE SCROLL */
+
+.scroll-indicator {
+  position: absolute;
+
+  bottom: 35px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+
+  font-size: 9px;
+  letter-spacing: 3px;
+
+  color: #d4efff;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 45px;
+
+  background: linear-gradient(
+    to bottom,
+    #7ee6ff,
+    transparent
+  );
+
+  animation: scrollMove 2s ease-in-out infinite;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cityZoom {
+  from {
+    transform: scale(1.05);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-500px);
+    opacity: 0;
+  }
+}
+
+@keyframes scrollMove {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(0.5);
+    transform-origin: top;
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 600px;
+  }
+
+  .hero h1 {
+    letter-spacing: -8px;
+  }
+
+  .hero-subtitle {
+    font-size: 10px;
+    letter-spacing: 6px;
+  }
+
+  .hero-description {
+    padding: 0 30px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+/* ========================================
+   LUMIOSE CITY
+======================================== */
+
+.city-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+
+  padding: 100px 6vw;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 75% 50%,
+      rgba(35, 120, 170, 0.15),
+      transparent 35%
+    ),
+    #05070a;
+}
+
+
+/* ========================================
+   BRILHO DE FUNDO
+======================================== */
+
+.city-glow {
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  right: 5%;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  background: rgba(0, 170, 255, 0.08);
+
+  filter: blur(120px);
+
+  pointer-events: none;
+}
+
+
+/* ========================================
+   CONTEÚDO
+======================================== */
+
+.city-content {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 560px;
+
+  padding-left: 4vw;
+
+  opacity: 0;
+
+  transform: translateX(-60px);
+
+  animation: cityContentReveal 1s ease forwards;
+
+  animation-timeline: view();
+  animation-range: entry 10% cover 35%;
+}
+
+
+/* pequena identificação */
+
+.section-tag {
+  margin: 0 0 25px;
+
+  font-size: 12px;
+
+  letter-spacing: 5px;
+
+  font-weight: 500;
+
+  color: #65d9ff;
+}
+
+
+/* ========================================
+   TÍTULO
+======================================== */
+
+.city-content h2 {
+  margin: 0;
+
+  font-size: clamp(48px, 5vw, 78px);
+
+  line-height: 0.95;
+
+  letter-spacing: -2px;
+
+  font-weight: 800;
+
+  color: #ffffff;
+}
+
+
+.city-content h2 span {
+  display: block;
+
+  margin-top: 12px;
+
+  color: transparent;
+
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.75);
+
+  letter-spacing: 1px;
+}
+
+
+/* ========================================
+   TEXTO
+======================================== */
+
+.city-text {
+  max-width: 480px;
+
+  margin-top: 35px;
+}
+
+
+.city-text p {
+  margin: 0 0 18px;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.62);
+}
+
+
+/* ========================================
+   BOTÃO
+======================================== */
+
+.city-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 22px;
+
+  margin-top: 20px;
+
+  padding: 15px 22px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  letter-spacing: 2px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.city-button span {
+  font-size: 20px;
+
+  line-height: 1;
+
+  transition: transform 0.3s ease;
+}
+
+
+.city-button:hover {
+  transform: translateY(-3px);
+
+  border-color: #65d9ff;
+
+  background: rgba(101, 217, 255, 0.08);
+
+  box-shadow:
+    0 0 30px rgba(101, 217, 255, 0.12);
+}
+
+
+.city-button:hover span {
+  transform: translateX(7px);
+}
+
+
+/* ========================================
+   IMAGEM DE LUMIOSE
+======================================== */
+
+.city-image {
+  position: relative;
+
+  width: 100%;
+  height: 70vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  opacity: 0;
+
+  transform:
+    translateX(100px)
+    scale(1.05);
+
+  animation: cityImageReveal 1.3s ease forwards;
+
+  animation-timeline: view();
+  animation-range: entry 5% cover 35%;
+
+  z-index: 2;
+}
+
+
+/* imagem */
+
+.city-image img {
+  width: 100%;
+  height: 100%;
+
+  max-width: 900px;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  display: block;
+
+  border-radius: 3px;
+
+  filter:
+    brightness(0.8)
+    saturate(0.85)
+    contrast(1.05);
+
+  /* desaparece suavemente no lado esquerdo */
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.4) 12%,
+      black 30%,
+      black 100%
+    );
+
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.4) 12%,
+      black 30%,
+      black 100%
+    );
+}
+
+
+/* ========================================
+   BRILHO ATRÁS DA IMAGEM
+======================================== */
+
+.city-image-glow {
+  position: absolute;
+
+  width: 70%;
+  height: 70%;
+
+  top: 15%;
+  right: 5%;
+
+  background: rgba(0, 170, 255, 0.16);
+
+  filter: blur(90px);
+
+  z-index: -1;
+}
+
+
+/* ========================================
+   NÚMERO DA SEÇÃO
+======================================== */
+
+.city-number {
+  position: absolute;
+
+  right: 3vw;
+  bottom: 25px;
+
+  font-size: clamp(70px, 9vw, 150px);
+
+  line-height: 1;
+
+  font-weight: 800;
+
+  color: rgba(255, 255, 255, 0.025);
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+
+/* ========================================
+   ANIMAÇÕES
+======================================== */
+
+@keyframes cityContentReveal {
+
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+}
+
+
+@keyframes cityImageReveal {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateX(100px)
+      scale(1.05);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(0)
+      scale(1);
+  }
+
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+
+  .city-section {
+    grid-template-columns: 1fr 1fr;
+
+    padding: 80px 5vw;
+  }
+
+  .city-content {
+    padding-left: 0;
+  }
+
+  .city-image {
+    height: 60vh;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  .city-section {
+    min-height: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 50px;
+
+    padding: 100px 7vw;
+  }
+
+
+  .city-content {
+    max-width: 100%;
+
+    padding-left: 0;
+  }
+
+
+  .city-content h2 {
+    font-size: clamp(42px, 12vw, 65px);
+  }
+
+
+  .city-text {
+    max-width: 100%;
+  }
+
+
+  .city-image {
+    width: 100%;
+
+    height: 45vh;
+
+    transform:
+      translateY(40px)
+      scale(1.02);
+  }
+
+
+  .city-image img {
+    mask-image: none;
+
+    -webkit-mask-image: none;
+
+    border-radius: 3px;
+  }
+
+
+  .city-number {
+    right: 6vw;
+
+    bottom: 20px;
+
+    font-size: 80px;
+  }
+
+}

@@ -1,0 +1,675 @@
+/* ========================================
+   POKÉMON SECTION
+======================================== */
+
+.pokemon-section {
+  position: relative;
+
+  min-height: 100vh;
+
+  width: 100%;
+
+  padding: 140px 6vw;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(0, 180, 255, 0.12),
+      transparent 35%
+    ),
+    #05070a;
+}
+
+
+/* ========================================
+   BACKGROUND
+======================================== */
+
+.pokemon-bg {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(70, 180, 220, 0.08),
+      transparent 45%
+    );
+}
+
+
+/* Grid futurista */
+
+.pokemon-bg::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 80px 80px;
+
+  mask-image:
+    radial-gradient(
+      ellipse at center,
+      black 10%,
+      transparent 75%
+    );
+
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse at center,
+      black 10%,
+      transparent 75%
+    );
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.pokemon-header {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(700px, 100%);
+
+  margin: 0 auto 90px;
+
+  text-align: center;
+}
+
+
+/* Texto pequeno */
+
+.pokemon-header .section-tag {
+  margin: 0 0 25px;
+
+  font-size: 11px;
+
+  letter-spacing: 5px;
+
+  font-weight: 500;
+
+  color: #65d9ff;
+}
+
+
+/* Título */
+
+.pokemon-header h2 {
+  margin: 0;
+
+  font-size: clamp(52px, 7vw, 100px);
+
+  line-height: 0.9;
+
+  letter-spacing: -4px;
+
+  font-weight: 800;
+
+  color: #ffffff;
+}
+
+
+/* Segunda linha */
+
+.pokemon-header h2 span {
+  display: block;
+
+  margin-top: 10px;
+
+  color: transparent;
+
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.7);
+}
+
+
+/* Descrição */
+
+.pokemon-header > p:last-child {
+  width: min(520px, 100%);
+
+  margin: 32px auto 0;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* ========================================
+   SHOWCASE
+======================================== */
+
+.pokemon-showcase {
+  position: relative;
+
+  z-index: 3;
+
+  width: min(1250px, 100%);
+
+  margin: 0 auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 25px;
+}
+
+
+/* ========================================
+   CARD
+======================================== */
+
+.pokemon-card {
+  --pokemon-accent: #65d9ff;
+
+  position: relative;
+
+  width: 32%;
+
+  height: 480px;
+
+  padding: 30px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: flex-end;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.25);
+
+  isolation: isolate;
+
+  transition:
+    transform 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+
+/* ========================================
+   EFEITO INTERNO DO CARD
+======================================== */
+
+.pokemon-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      var(--pokemon-accent),
+      transparent 48%
+    );
+
+  opacity: 0.08;
+
+  transition: opacity 0.5s ease;
+}
+
+
+/* Linha superior */
+
+.pokemon-card::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--pokemon-accent),
+      transparent
+    );
+
+  opacity: 0.5;
+}
+
+
+/* ========================================
+   CARD CENTRAL
+======================================== */
+
+.pokemon-card-main {
+  height: 540px;
+
+  transform: translateY(-25px);
+
+  border-color: color-mix(
+    in srgb,
+    var(--pokemon-accent) 35%,
+    transparent
+  );
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.4),
+    0 0 70px
+      color-mix(
+        in srgb,
+        var(--pokemon-accent) 10%,
+        transparent
+      );
+}
+
+
+/* Cards laterais */
+
+.pokemon-card:not(.pokemon-card-main) {
+  transform: translateY(25px);
+}
+
+
+/* ========================================
+   BRILHO
+======================================== */
+
+.pokemon-card-glow {
+  position: absolute;
+
+  width: 300px;
+
+  height: 300px;
+
+  left: 50%;
+
+  top: 45%;
+
+  transform: translate(-50%, -50%);
+
+  background: var(--pokemon-accent);
+
+  opacity: 0.12;
+
+  filter: blur(90px);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+
+/* ========================================
+   IMAGEM DO POKÉMON
+======================================== */
+
+.pokemon-image {
+  position: absolute;
+
+  width: 92%;
+
+  height: 72%;
+
+  object-fit: contain;
+
+  left: 50%;
+
+  top: 42%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 2;
+
+  filter:
+    drop-shadow(
+      0 30px 30px rgba(0, 0, 0, 0.45)
+    );
+
+  transition:
+    transform 0.6s cubic-bezier(
+      0.2,
+      0.8,
+      0.2,
+      1
+    ),
+    filter 0.6s ease;
+}
+
+
+/* ========================================
+   INFORMAÇÕES
+======================================== */
+
+.pokemon-info {
+  position: relative;
+
+  z-index: 5;
+}
+
+
+.pokemon-info h3 {
+  margin: 0;
+
+  font-size: 30px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  color: #ffffff;
+}
+
+
+.pokemon-info span {
+  display: block;
+
+  margin-top: 7px;
+
+  font-size: 9px;
+
+  letter-spacing: 4px;
+
+  color: var(--pokemon-accent);
+}
+
+
+/* ========================================
+   NÚMERO
+======================================== */
+
+.pokemon-number {
+  position: absolute;
+
+  top: 25px;
+
+  right: 25px;
+
+  z-index: 5;
+
+  font-size: 11px;
+
+  letter-spacing: 3px;
+
+  color: rgba(255, 255, 255, 0.3);
+}
+
+
+/* ========================================
+   HOVER
+======================================== */
+
+.pokemon-card:hover {
+  transform: translateY(-10px);
+
+  border-color: color-mix(
+    in srgb,
+    var(--pokemon-accent) 45%,
+    transparent
+  );
+
+  box-shadow:
+    0 35px 80px rgba(0, 0, 0, 0.4),
+    0 0 50px
+      color-mix(
+        in srgb,
+        var(--pokemon-accent) 10%,
+        transparent
+      );
+}
+
+
+.pokemon-card-main:hover {
+  transform: translateY(-45px);
+}
+
+
+.pokemon-card:hover::before {
+  opacity: 0.15;
+}
+
+
+.pokemon-card:hover .pokemon-image {
+  transform:
+    translate(-50%, -50%)
+    scale(1.1);
+
+  filter:
+    drop-shadow(
+      0 35px 40px rgba(0, 0, 0, 0.6)
+    );
+}
+
+
+.pokemon-card:hover .pokemon-card-glow {
+  opacity: 0.2;
+
+  transform:
+    translate(-50%, -50%)
+    scale(1.15);
+}
+
+
+/* ========================================
+   ANIMAÇÃO DE ENTRADA
+======================================== */
+
+.pokemon-card {
+  opacity: 0;
+
+  animation:
+    pokemonCardReveal 0.9s ease forwards;
+
+  animation-timeline: view();
+
+  animation-range:
+    entry 5%
+    cover 30%;
+}
+
+
+.pokemon-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+
+.pokemon-card:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+
+.pokemon-card:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+
+@keyframes pokemonCardReveal {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(70px)
+      scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(25px)
+      scale(1);
+  }
+
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+  .pokemon-section {
+    padding: 110px 5vw;
+  }
+
+
+  .pokemon-showcase {
+    gap: 15px;
+  }
+
+
+  .pokemon-card {
+    height: 420px;
+
+    padding: 24px;
+  }
+
+
+  .pokemon-card-main {
+    height: 470px;
+  }
+
+
+  .pokemon-image {
+    width: 95%;
+
+    height: 68%;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  .pokemon-section {
+    padding: 100px 7vw;
+  }
+
+
+  .pokemon-header {
+    margin-bottom: 60px;
+  }
+
+
+  .pokemon-header h2 {
+    letter-spacing: -2px;
+  }
+
+
+  .pokemon-showcase {
+    flex-direction: column;
+
+    gap: 25px;
+  }
+
+
+  .pokemon-card,
+  .pokemon-card-main,
+  .pokemon-card:not(.pokemon-card-main) {
+
+    width: 100%;
+
+    height: 430px;
+
+    transform: none;
+  }
+
+
+  .pokemon-card-main {
+    height: 480px;
+  }
+
+
+  .pokemon-card:hover,
+  .pokemon-card-main:hover {
+
+    transform: translateY(-6px);
+  }
+
+
+  .pokemon-image {
+    width: 90%;
+
+    height: 72%;
+  }
+
+}
+
+/* ========================================
+   POKÉMON INTERAÇÃO
+======================================== */
+
+.pokemon-showcase:hover .pokemon-card {
+  opacity: 0.45;
+  filter: grayscale(0.3);
+  transform: scale(0.96);
+}
+
+.pokemon-showcase:hover .pokemon-card:hover {
+  opacity: 1;
+  filter: grayscale(0);
+  transform: translateY(-15px) scale(1.03);
+  z-index: 10;
+}
+
+/* Card central */
+
+.pokemon-showcase:hover .pokemon-card-main {
+  transform: translateY(-25px) scale(0.96);
+}
+
+.pokemon-showcase:hover .pokemon-card-main:hover {
+  transform: translateY(-45px) scale(1.05);
+}

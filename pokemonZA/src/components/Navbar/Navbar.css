@@ -1,0 +1,214 @@
+/* ========================================
+   NAVBAR
+======================================== */
+
+.navbar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 80px;
+
+  padding: 0 5vw;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  z-index: 1000;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(3, 5, 8, 0.75),
+      transparent
+    );
+
+  backdrop-filter: blur(8px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+
+/* ========================================
+   LOGO
+======================================== */
+
+.navbar-logo {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  border: none;
+
+  background: none;
+
+  padding: 0;
+
+  cursor: pointer;
+
+  color: white;
+}
+
+
+.navbar-logo span {
+  font-size: 8px;
+
+  letter-spacing: 4px;
+
+  color: rgba(255,255,255,0.55);
+}
+
+
+.navbar-logo strong {
+  font-size: 14px;
+
+  letter-spacing: 2px;
+
+  font-style: italic;
+}
+
+
+/* ========================================
+   MENU
+======================================== */
+
+.navbar-menu {
+  display: flex;
+
+  align-items: center;
+
+  gap: 30px;
+}
+
+
+.navbar-menu button {
+  position: relative;
+
+  border: none;
+
+  background: none;
+
+  padding: 10px 0;
+
+  cursor: pointer;
+
+  font-size: 9px;
+
+  letter-spacing: 2px;
+
+  color: rgba(255,255,255,0.55);
+
+  transition:
+    color 0.3s ease;
+}
+
+
+.navbar-menu button::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: 3px;
+
+  width: 0;
+
+  height: 1px;
+
+  background: #65d9ff;
+
+  transition:
+    width 0.3s ease;
+}
+
+
+.navbar-menu button:hover {
+  color: white;
+}
+
+
+.navbar-menu button:hover::after {
+  width: 100%;
+}
+
+
+/* ========================================
+   EXPLORE
+======================================== */
+
+.navbar-explore {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 11px 18px;
+
+  border: 1px solid rgba(101,217,255,0.35);
+
+  background: rgba(101,217,255,0.04);
+
+  cursor: pointer;
+
+  font-size: 8px;
+
+  letter-spacing: 2px;
+
+  color: white;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+.navbar-explore span {
+  color: #65d9ff;
+
+  font-size: 14px;
+}
+
+
+.navbar-explore:hover {
+  background: rgba(101,217,255,0.12);
+
+  border-color: #65d9ff;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 900px) {
+
+  .navbar-menu {
+    display: none;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .navbar {
+    height: 70px;
+
+    padding: 0 6vw;
+  }
+
+
+  .navbar-explore {
+    padding: 9px 13px;
+  }
+
+}
